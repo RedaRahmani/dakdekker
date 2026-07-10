@@ -47,7 +47,11 @@
   if (params.get('copy') === '0') document.getElementById('copy').remove();
 
   const stage = document.getElementById('stage');
-  const hero = createHouseScene({ container: stage, autoplay: !params.has('t') });
+  const hero = createHouseScene({
+    container: stage,
+    autoplay: !params.has('t'),
+    cameraDistance: parseFloat(params.get('dist') || '1'),
+  });
   window.__hero = hero;
 
   const t = params.get('t');

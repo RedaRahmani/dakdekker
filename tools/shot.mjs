@@ -11,6 +11,8 @@ const chrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 await mkdir(outdir, { recursive: true });
 
+const W = Number(process.env.SHOT_W || 1440);
+const H = Number(process.env.SHOT_H || 810);
 const browser = await puppeteer.launch({
   executablePath: chrome,
   headless: true,
@@ -19,9 +21,9 @@ const browser = await puppeteer.launch({
     '--enable-unsafe-swiftshader',
     '--use-gl=angle', '--use-angle=swiftshader',
     '--no-sandbox', '--disable-dev-shm-usage',
-    '--window-size=1440,810',
+    `--window-size=${W},${H}`,
   ],
-  defaultViewport: { width: 1440, height: 810, deviceScaleFactor: 1 },
+  defaultViewport: { width: W, height: H, deviceScaleFactor: 1 },
 });
 
 const page = await browser.newPage();
