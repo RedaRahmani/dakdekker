@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dakdekker Hero — preview</title>
+<style>
+  html,body{margin:0;height:100%;}
+  body{
+    font-family:system-ui,'Segoe UI',sans-serif;
+    /* stand-in for the dakdekker site's own background — the canvas itself is fully transparent */
+    background:linear-gradient(165deg,#f4f1ea 0%,#e9e4d8 55%,#ddd6c6 100%);
+    overflow:hidden;
+  }
+  body.checker{
+    background:repeating-conic-gradient(#cfcfcf 0% 25%, #f2f2f2 0% 50%) 50%/32px 32px;
+  }
+  #stage{position:fixed;inset:0;}
+  #copy{
+    position:fixed;left:5vw;top:7vh;z-index:2;pointer-events:none;max-width:34vw;
+  }
+  #copy h1{font-size:clamp(26px,3.4vw,52px);line-height:1.05;color:#22201c;margin:0 0 14px;font-weight:800;letter-spacing:-0.02em;}
+  #copy p{color:#5d574c;font-size:clamp(13px,1.1vw,17px);line-height:1.5;margin:0;}
+</style>
+</head>
+<body>
+<div id="copy">
+  <h1>Vakwerk op<br/>elk dak.</h1>
+  <p>Van pannen tot zink&nbsp;— uw dak, gebouwd zoals het hoort.</p>
+</div>
+<div id="stage"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/",
+    "gsap": "/node_modules/gsap/index.js"
+  }
+}
+</script>
+<script type="module">
+  import { createHouseScene } from '/lib/house/houseScene.js';
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('bg') === 'checker') document.body.classList.add('checker');
+  if (params.get('copy') === '0') document.getElementById('copy').remove();
+
+  const stage = document.getElementById('stage');
+  const hero = createHouseScene({ container: stage, autoplay: !params.has('t') });
+  window.__hero = hero;
+
+  const t = params.get('t');
+  if (t !== null) {
+    hero.seek(parseFloat(t));
+    requestAnimationFrame(() => {
+      hero.seek(parseFloat(t));
+      // debug camera override: ?cam=x,y,z&look=x,y,z
+      const cam = params.get('cam'), look = params.get('look');
+      if (cam && look) {
+        const c = cam.split(',').map(Number), l = look.split(',').map(Number);
+        hero.camera.position.set(c[0], c[1], c[2]);
+        hero.camera.lookAt(l[0], l[1], l[2]);
+        hero.renderRaw();
+      }
+      window.__READY = true;
+    });
+  } else {
+    window.__READY = true;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+}
+
+/* The hero section background is YOURS to style — the animation canvas is
+   fully transparent and floats on top of whatever you put here. */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(165deg, #f4f1ea 0%, #e9e4d8 55%, #ddd6c6 100%);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-copy {
+  position: absolute;
+  left: 5vw;
+  top: 9vh;
+  z-index: 2;
+  max-width: 34vw;
+  pointer-events: none;
+}
+
+.hero-copy h1 {
+  font-size: clamp(28px, 3.6vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #22201c;
+  margin-bottom: 16px;
+}
+
+.hero-copy p {
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.55;
+  color: #5d574c;
+}
+
+.hero-cta {
+  pointer-events: auto;
+  display: inline-block;
+  margin-top: 26px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  background: #22201c;
+  color: #f4f1ea;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.hero-cta:hover { background: #3a352d; transform: translateY(-1px); }
+
+@media (max-width: 800px) {
+  .hero-copy { max-width: 80vw; }
+}

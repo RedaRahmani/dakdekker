@@ -1,0 +1,23 @@
+{
+  "name": "dakdekker-hero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Photorealistic self-assembling Dutch brick house hero animation (transparent background) for a dakdekker website",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "preview": "node tools/serve.mjs",
+    "shot": "node tools/shot.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.10.0"
+  }
+}
