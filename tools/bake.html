@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>texture bake harness</title>
+</head>
+<body>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/",
+    "gsap": "/node_modules/gsap/index.js"
+  }
+}
+</script>
+<script type="module">
+  /* Generates every cacheable texture set and hands them to
+     tools/bake-textures.mjs as PNG data URLs. The set names/keys MUST
+     match what houseScene.js asks restoreTextureSet() for. */
+  import {
+    brickTextureSet, plinthTextureSet, tileSurfaceSet, underlaymentTexture,
+    TEXTURE_VERSION,
+  } from '/lib/house/textures.js';
+
+  const PBR = ['map', 'normalMap', 'roughnessMap'];
+
+  window.__bake = () => {
+    const out = [];
+    const push = (name, set, keys) => keys.forEach((key) =>
+      out.push({ name, key, dataURL: set[key].image.toDataURL('image/png') }));
+    push('brick-1024', brickTextureSet({ seed: 7, size: 1024 }), PBR); // quality: high
+    push('brick-512', brickTextureSet({ seed: 7, size: 512 }), PBR);   // quality: med
+    push('plinth-512', plinthTextureSet(), PBR);
+    push('tile-512', tileSurfaceSet(), PBR);
+    push('under-512', { map: underlaymentTexture() }, ['map']);
+    return { version: TEXTURE_VERSION, files: out };
+  };
+  window.__BAKE_READY = true;
+</script>
+</body>
+</html>

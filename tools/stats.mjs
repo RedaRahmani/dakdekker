@@ -1,8 +1,9 @@
 import puppeteer from 'puppeteer-core';
+import { findChrome, HEADLESS_ARGS } from './chrome.mjs';
 const browser = await puppeteer.launch({
-  executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  executablePath: findChrome(),
   headless: true,
-  args: ['--headless=new', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'],
+  args: HEADLESS_ARGS,
   defaultViewport: { width: 1280, height: 720 },
 });
 const page = await browser.newPage();

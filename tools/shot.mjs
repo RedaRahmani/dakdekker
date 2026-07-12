@@ -2,27 +2,21 @@
    usage: node tools/shot.mjs "0,2.5,5,7,9,11,12.6" [outdir] [extraQuery] [name] */
 import puppeteer from 'puppeteer-core';
 import { mkdir } from 'node:fs/promises';
+import { findChrome, HEADLESS_ARGS } from './chrome.mjs';
 
 const times = (process.argv[2] || '0,3,6,9,12.6').split(',').map(Number);
 const outdir = process.argv[3] || 'shots';
 const extra = process.argv[4] || '';
 const name = process.argv[5] || 't';
-const chrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 await mkdir(outdir, { recursive: true });
 
 const W = Number(process.env.SHOT_W || 1440);
 const H = Number(process.env.SHOT_H || 810);
 const browser = await puppeteer.launch({
-  executablePath: chrome,
+  executablePath: findChrome(),
   headless: true,
-  args: [
-    '--headless=new',
-    '--enable-unsafe-swiftshader',
-    '--use-gl=angle', '--use-angle=swiftshader',
-    '--no-sandbox', '--disable-dev-shm-usage',
-    `--window-size=${W},${H}`,
-  ],
+  args: [...HEADLESS_ARGS, `--window-size=${W},${H}`],
   defaultViewport: { width: W, height: H, deviceScaleFactor: 1 },
 });
 

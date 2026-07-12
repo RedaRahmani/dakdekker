@@ -47,7 +47,8 @@
   if (params.get('copy') === '0') document.getElementById('copy').remove();
 
   const stage = document.getElementById('stage');
-  const hero = createHouseScene({
+  // createHouseScene is async (builds in slices + prewarms shaders)
+  const hero = await createHouseScene({
     container: stage,
     autoplay: !params.has('t'),
     cameraDistance: parseFloat(params.get('dist') || '1'),
