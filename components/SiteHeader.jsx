@@ -58,7 +58,7 @@ export default function SiteHeader({ variant = 'solid' }) {
       </div>
 
       <nav className="nav container" aria-label="Hoofdnavigatie">
-        <Link className="nav-logo" href="/" aria-label="Roofora home">
+        <Link className="nav-logo" href="/" aria-label="dakdekker home">
           <RooforaLogo />
         </Link>
 

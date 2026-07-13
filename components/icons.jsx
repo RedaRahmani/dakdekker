@@ -61,9 +61,9 @@ export function RooforaLogo({ height = 34 }) {
         aria-hidden="true"
         height={height}
         width={Math.round(height * 1.848)}
-        style={{ display: 'block' }}
+        style={{ display: 'block', transform: 'translateY(3px)' }} /* chimney tops the image: drop it 3px so the roof body levels with the word */
       />
-      <span className="logo-word">Roofora</span>
+      <span className="logo-word">dakdekker</span>
     </span>
   );
 }

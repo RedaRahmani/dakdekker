@@ -15,7 +15,7 @@ export const site = {
   phoneHref: 'tel:+31851304045',
   whatsapp: 'https://wa.me/31851304045',
   whatsappDisplay: '06 - 13 04 04 45',
-  email: 'info@roofora.nl',
+  email: 'info@dakdekker.nl',
 
   address: {
     street: 'Distelweg 88',

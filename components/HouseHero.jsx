@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+// kick off the heavy chunk (three/gsap/scene) the moment this module is
+// parsed in the browser — saves the hydration wait before the old
+// effect-time import; the effect below awaits this same promise.
+const scenePromise = typeof window !== 'undefined'
+  ? import('../lib/house/houseScene.js')
+  : null;
+
 /**
  * Drop-in hero animation: a photorealistic brick house that assembles
  * itself piece by piece — tiles, ridge caps, zinc valleys, gutters,
@@ -49,7 +56,7 @@ export default function HouseHero({ assemblySeconds = null, cameraDistance = 1, 
       console.info(`[HouseHero] quality gate → ${q} (${why})`);
     }
     // dynamic import keeps three/gsap out of the server bundle entirely
-    import('../lib/house/houseScene.js').then(async (mod) => {
+    (scenePromise ?? import('../lib/house/houseScene.js')).then(async (mod) => {
       if (cancelled || !containerRef.current) return;
       const h = await mod.createHouseScene({
         container: containerRef.current,

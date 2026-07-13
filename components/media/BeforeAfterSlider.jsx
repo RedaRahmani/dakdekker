@@ -143,6 +143,7 @@ export default function BeforeAfterSlider({
       <button
         ref={handleRef}
         type="button"
+        suppressHydrationWarning
         className="ba-handle"
         role="slider"
         aria-label={`Vergelijk ${labels[0].toLowerCase()} en ${labels[1].toLowerCase()}: ${alt}`}

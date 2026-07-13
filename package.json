@@ -9,7 +9,7 @@
     "start": "next start",
     "preview": "node tools/serve.mjs",
     "shot": "node tools/shot.mjs",
-    "bake:textures": "node tools/bake-textures.mjs",
+    "bake:textures": "node tools/bake-textures-node.mjs",
     "shot:regression": "node tools/regression.mjs",
     "shot:showcase": "node tools/shot-showcase.mjs",
     "shot:redesign": "node tools/shot-redesign.mjs",
@@ -24,6 +24,7 @@
     "three": "^0.171.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.0.2",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "puppeteer-core": "^23.10.0",

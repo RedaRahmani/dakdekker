@@ -74,41 +74,41 @@ export default function LeadForm() {
         <div className="form-row">
           <div className="field">
             <label htmlFor="lf-naam">Naam *</label>
-            <input id="lf-naam" className="input" autoComplete="name" value={v.naam} onChange={set('naam')} aria-invalid={!!errs.naam} />
+            <input suppressHydrationWarning id="lf-naam" className="input" autoComplete="name" value={v.naam} onChange={set('naam')} aria-invalid={!!errs.naam} />
             {errs.naam && <span className="field-err">{errs.naam}</span>}
           </div>
           <div className="field">
             <label htmlFor="lf-tel">Telefoon *</label>
-            <input id="lf-tel" className="input" type="tel" autoComplete="tel" value={v.telefoon} onChange={set('telefoon')} aria-invalid={!!errs.telefoon} />
+            <input suppressHydrationWarning id="lf-tel" className="input" type="tel" autoComplete="tel" value={v.telefoon} onChange={set('telefoon')} aria-invalid={!!errs.telefoon} />
             {errs.telefoon && <span className="field-err">{errs.telefoon}</span>}
           </div>
         </div>
         <div className="field">
           <label htmlFor="lf-mail">E-mail</label>
-          <input id="lf-mail" className="input" type="email" autoComplete="email" value={v.email} onChange={set('email')} aria-invalid={!!errs.email} />
+          <input suppressHydrationWarning id="lf-mail" className="input" type="email" autoComplete="email" value={v.email} onChange={set('email')} aria-invalid={!!errs.email} />
           {errs.email && <span className="field-err">{errs.email}</span>}
         </div>
         <div className="form-row">
           <div className="field">
             <label htmlFor="lf-pc">Postcode</label>
-            <input id="lf-pc" className="input" autoComplete="postal-code" placeholder="1031 HH" value={v.postcode} onChange={set('postcode')} aria-invalid={!!errs.postcode} />
+            <input suppressHydrationWarning id="lf-pc" className="input" autoComplete="postal-code" placeholder="1031 HH" value={v.postcode} onChange={set('postcode')} aria-invalid={!!errs.postcode} />
             {errs.postcode && <span className="field-err">{errs.postcode}</span>}
           </div>
           <div className="field">
             <label htmlFor="lf-nr">Huisnummer</label>
-            <input id="lf-nr" className="input" value={v.huisnummer} onChange={set('huisnummer')} />
+            <input suppressHydrationWarning id="lf-nr" className="input" value={v.huisnummer} onChange={set('huisnummer')} />
           </div>
         </div>
         <div className="field">
           <label htmlFor="lf-msg">Waar kunnen we u mee helpen?</label>
-          <textarea id="lf-msg" className="input" rows={3} value={v.bericht} onChange={set('bericht')} placeholder="Bijv. lekkage boven de dakkapel, of: offerte voor nieuw pannendak" />
+          <textarea suppressHydrationWarning id="lf-msg" className="input" rows={3} value={v.bericht} onChange={set('bericht')} placeholder="Bijv. lekkage boven de dakkapel, of: offerte voor nieuw pannendak" />
         </div>
         {state === 'fail' && (
           <p className="field-err" role="alert">
             Versturen lukte niet. Probeer het opnieuw of bel {site.phone}.
           </p>
         )}
-        <button className="btn btn-plan btn-lg btn-block" type="submit" disabled={state === 'busy'}>
+        <button suppressHydrationWarning className="btn btn-plan btn-lg btn-block" type="submit" disabled={state === 'busy'}>
           {state === 'busy' ? 'Versturen…' : 'Verzend aanvraag'}
         </button>
         <p className="lead-fine">Vrijblijvend · reactie binnen 15 minuten tijdens kantooruren</p>

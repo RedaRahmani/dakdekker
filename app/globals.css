@@ -1794,7 +1794,15 @@ body:has(.sh-hero.sh-scrolled) .hero { padding-top: 71px; }
 .topbar-hours { display: inline-flex; align-items: center; gap: 7px; color: #9aa1ab; }
 .sh-scrolled .topbar { max-height: 0; opacity: 0; }
 @media (max-width: 1100px) { .topbar-usp, .topbar-hours { display: none; } }
-@media (max-width: 700px) { .topbar-mail { display: none; } .topbar-left, .topbar-right { gap: 12px; } }
+/* mobile: exactly phone (left) + Google rating (right), nothing else.
+   NB: `.topbar a.topbar-mail` — plain `.topbar-mail` loses the specificity
+   battle against `.topbar a { display:inline-flex }` and never hides. */
+@media (max-width: 700px) {
+  .topbar { font-size: 12.5px; }
+  .topbar a.topbar-mail, .topbar-usp, .topbar-dim, .topbar-hours { display: none; }
+  .topbar-in { padding-block: 8px; gap: 12px; }
+  .topbar-left, .topbar-right { gap: 12px; flex: none; }
+}
 
 /* ---- header zones: logo · nav · actions (kills the overlap bug) ---- */
 .nav {
@@ -1811,8 +1819,11 @@ body:has(.sh-hero.sh-scrolled) .hero { padding-top: 71px; }
   transform: none;
   justify-self: center;
   display: flex;
+  flex-wrap: nowrap;
   gap: clamp(14px, 2vw, 30px);
 }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1200px) { .nav-links a { font-size: 14.5px; } }
 .nav-right { justify-self: end; display: inline-flex; align-items: center; gap: clamp(10px, 1.2vw, 16px); }
 /* the phone lives in the topbar + mobile menu below this width */
 @media (max-width: 1280px) { .nav-phone { display: none; } }
